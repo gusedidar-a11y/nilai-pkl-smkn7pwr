@@ -50,23 +50,23 @@
         margin-top: 12px !important;
       }
 
-      #pklForm > div:first-child {
+      #identitasBox {
         gap: 4px !important;
         max-width: 100% !important;
       }
 
-      #pklForm > div:first-child > div {
+      #identitasBox > div {
         display: grid !important;
         grid-template-columns: 195px 1fr !important;
         align-items: center !important;
         gap: 6px !important;
       }
 
-      #pklForm > div:first-child > div > div > span {
+      #identitasBox > div > div > span {
         display: inline !important;
       }
 
-      #pklForm > div:nth-child(3) {
+      #footerBox {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
         gap: 24px !important;
@@ -123,13 +123,16 @@
     <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
       <h1 class="text-lg sm:text-xl font-bold tracking-wide uppercase">DAFTAR NILAI</h1>
       <h2 class="text-base sm:text-lg font-bold tracking-wide uppercase">PRAKTEK KERJA LAPANGAN (PKL)</h2>
-      <p class="text-xs text-slate-500 mt-1 no-print">Silakan isi form penilaian berikut. Data akan tersimpan otomatis ke database sekolah.</p>
+      <p class="text-xs text-slate-500 mt-1 no-print">Pilih nama siswa untuk mengisi nilai baru atau memanggil kembali nilai yang sudah tersimpan jika ada perubahan.</p>
     </div>
 
     <form id="pklForm" class="space-y-6">
       
+      <!-- Banner Info Mode Edit / Panggil Data -->
+      <div id="editBanner" class="hidden rounded-lg p-3.5 text-sm bg-amber-50 text-amber-900 border border-amber-300 no-print"></div>
+
       <!-- Identitas -->
-      <div class="grid grid-cols-1 gap-3 text-sm max-w-2xl mx-auto">
+      <div id="identitasBox" class="grid grid-cols-1 gap-3 text-sm max-w-2xl mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-1 sm:gap-2">
           <label for="nama_dudi" class="sm:col-span-4 font-semibold">NAMA DU/DI <span class="text-red-500 no-print">*</span></label>
           <div class="sm:col-span-8 flex items-center gap-2">
@@ -147,7 +150,7 @@
               class="w-full border border-slate-300 rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
               <option value="">Memuat daftar siswa...</option>
             </select>
-            <button type="button" id="reloadSiswaBtn" onclick="muatDaftarSiswa()" title="Muat ulang daftar siswa"
+            <button type="button" id="reloadSiswaBtn" onclick="muatDaftarSiswa()"
               class="hidden no-print px-2.5 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md whitespace-nowrap">
               Muat Ulang
             </button>
@@ -214,9 +217,7 @@
                 <input type="number" min="0" max="100" required data-predikat="n1_predikat" id="n1_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="n1_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="n1_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -226,9 +227,7 @@
                 <input type="number" min="0" max="100" required data-predikat="n2_predikat" id="n2_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="n2_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="n2_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -238,9 +237,7 @@
                 <input type="number" min="0" max="100" required data-predikat="n3_predikat" id="n3_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="n3_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="n3_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -250,9 +247,7 @@
                 <input type="number" min="0" max="100" required data-predikat="n4_predikat" id="n4_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="n4_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="n4_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -262,9 +257,7 @@
                 <input type="number" min="0" max="100" required data-predikat="n5_predikat" id="n5_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="n5_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="n5_predikat">-</span></td>
             </tr>
 
             <!-- B. KOMPONEN PRODUKTIF -->
@@ -282,9 +275,7 @@
                 <input type="number" min="0" max="100" required data-predikat="p1_predikat" id="p1_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="p1_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="p1_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -300,9 +291,7 @@
                 <input type="number" min="0" max="100" data-predikat="p2_predikat" id="p2_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="p2_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="p2_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -318,9 +307,7 @@
                 <input type="number" min="0" max="100" data-predikat="p3_predikat" id="p3_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="p3_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="p3_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -336,9 +323,7 @@
                 <input type="number" min="0" max="100" data-predikat="p4_predikat" id="p4_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="p4_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="p4_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -354,9 +339,7 @@
                 <input type="number" min="0" max="100" data-predikat="p5_predikat" id="p5_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="p5_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="p5_predikat">-</span></td>
             </tr>
 
             <tr>
@@ -369,9 +352,7 @@
                 <input type="number" min="0" max="100" data-predikat="p6_predikat" id="p6_nilai"
                   class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
               </td>
-              <td class="border border-slate-800 p-1 text-center font-bold">
-                <span id="p6_predikat">-</span>
-              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold"><span id="p6_predikat">-</span></td>
             </tr>
 
             <!-- Rata-rata -->
@@ -385,7 +366,7 @@
       </div>
 
       <!-- Bagian Bawah: Kriteria & Tanda Tangan -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 items-start text-sm">
+      <div id="footerBox" class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 items-start text-sm">
         
         <!-- Tabel Kriteria -->
         <div>
@@ -451,6 +432,7 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTpmqb5MIry6-1qk4ERS2V_G8mclewA3cXJIQNc9OmrsO87q9VhnkeqQfOnp_-1EtWVQ/exec";
 
     let dataSiswaMap = {};
+    let isEditMode = false;
 
     async function muatDaftarSiswa() {
       const selectEl = document.getElementById("nama_siswa");
@@ -490,15 +472,97 @@
       }
     }
 
-    document.getElementById("nama_siswa").addEventListener("change", function() {
+    // Saat Nama Siswa dipilih: isi NIS otomatis & cek apakah nilai lama sudah tersimpan
+    document.getElementById("nama_siswa").addEventListener("change", async function() {
+      const nama = this.value;
       const nisInput = document.getElementById("nis_nisn");
-      const nisTersimpan = dataSiswaMap[this.value];
-      if (nisTersimpan) {
-        nisInput.value = nisTersimpan;
-      } else if (this.value === "") {
+      const editBanner = document.getElementById("editBanner");
+      const statusBox = document.getElementById("statusBox");
+
+      statusBox.className = "hidden";
+      editBanner.className = "hidden";
+      setModeEdit(false);
+
+      if (!nama) {
         nisInput.value = "";
+        kosongkanNilai();
+        return;
+      }
+
+      if (dataSiswaMap[nama]) {
+        nisInput.value = dataSiswaMap[nama];
+      }
+
+      // Cek apakah siswa sudah pernah dinilai sebelumnya di Google Sheet
+      editBanner.className = "rounded-lg p-3 text-sm bg-slate-100 text-slate-700 border border-slate-300 no-print";
+      editBanner.textContent = "⏳ Memeriksa riwayat penilaian siswa...";
+
+      try {
+        const urlCek = SCRIPT_URL + "?action=getNilai&nama=" + encodeURIComponent(nama);
+        const res = await fetch(urlCek);
+        const result = await res.json();
+
+        if (result.found && result.data) {
+          const d = result.data;
+          if (d.nama_dudi) document.getElementById("nama_dudi").value = d.nama_dudi;
+          if (d.nis_nisn) document.getElementById("nis_nisn").value = d.nis_nisn;
+
+          document.getElementById("n1_nilai").value = d.n1_nilai || "";
+          document.getElementById("n2_nilai").value = d.n2_nilai || "";
+          document.getElementById("n3_nilai").value = d.n3_nilai || "";
+          document.getElementById("n4_nilai").value = d.n4_nilai || "";
+          document.getElementById("n5_nilai").value = d.n5_nilai || "";
+
+          document.getElementById("p1_nilai").value = d.p1_nilai || "";
+          document.getElementById("p2_ket").value = d.p2_ket || "";
+          document.getElementById("p2_nilai").value = d.p2_nilai || "";
+          document.getElementById("p3_ket").value = d.p3_ket || "";
+          document.getElementById("p3_nilai").value = d.p3_nilai || "";
+          document.getElementById("p4_ket").value = d.p4_ket || "";
+          document.getElementById("p4_nilai").value = d.p4_nilai || "";
+          document.getElementById("p5_ket").value = d.p5_ket || "";
+          document.getElementById("p5_nilai").value = d.p5_nilai || "";
+          document.getElementById("p6_ket").value = d.p6_ket || "";
+          document.getElementById("p6_nilai").value = d.p6_nilai || "";
+
+          if (d.kota) document.getElementById("kota").value = d.kota;
+          if (d.tanggal) document.getElementById("tanggal").value = d.tanggal;
+          if (d.pimpinan_dudi) document.getElementById("pimpinan_dudi").value = d.pimpinan_dudi;
+
+          updateSemuaPerhitungan();
+          setModeEdit(true);
+
+          editBanner.className = "rounded-lg p-3.5 text-sm bg-amber-50 text-amber-900 border border-amber-300 no-print";
+          editBanner.innerHTML = `✏️ <strong>Data nilai sebelumnya ditemukan!</strong> Nilai siswa <strong>${nama}</strong> telah dipanggil kembali ke formulir. Silakan ubah nilai yang ingin direvisi, lalu klik <strong>Perbarui Penilaian ke Sekolah</strong>.`;
+        } else {
+          kosongkanNilai();
+          editBanner.className = "hidden";
+        }
+      } catch (err) {
+        editBanner.className = "hidden";
+        console.error("Gagal memeriksa riwayat nilai:", err);
       }
     });
+
+    function setModeEdit(aktif) {
+      isEditMode = aktif;
+      const btn = document.getElementById("submitBtn");
+      if (aktif) {
+        btn.className = "px-6 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-60 text-white font-semibold shadow transition flex items-center justify-center gap-2";
+        btn.innerHTML = "<span>Perbarui Penilaian ke Sekolah</span>";
+      } else {
+        btn.className = "px-6 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white font-semibold shadow transition flex items-center justify-center gap-2";
+        btn.innerHTML = "<span>Kirim Penilaian ke Sekolah</span>";
+      }
+    }
+
+    function kosongkanNilai() {
+      document.querySelectorAll(".nilai-input").forEach(el => el.value = "");
+      ["p2_ket", "p3_ket", "p4_ket", "p5_ket", "p6_ket"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      updateSemuaPerhitungan();
+    }
 
     document.addEventListener("DOMContentLoaded", muatDaftarSiswa);
 
@@ -554,11 +618,9 @@
     function resetUntukSiswaBerikutnya() {
       document.getElementById("nama_siswa").value = "";
       document.getElementById("nis_nisn").value = "";
-      document.querySelectorAll(".nilai-input").forEach(el => el.value = "");
-      ["p2_ket", "p3_ket", "p4_ket", "p5_ket", "p6_ket"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      updateSemuaPerhitungan();
+      kosongkanNilai();
+      setModeEdit(false);
+      document.getElementById("editBanner").className = "hidden";
       document.getElementById("statusBox").className = "hidden";
       document.getElementById("nama_siswa").focus();
     }
@@ -574,7 +636,7 @@
       const btn = document.getElementById("submitBtn");
       const statusBox = document.getElementById("statusBox");
       btn.disabled = true;
-      btn.innerHTML = "<span>Menyimpan data...</span>";
+      btn.innerHTML = isEditMode ? "<span>Memperbarui data...</span>" : "<span>Menyimpan data...</span>";
       statusBox.className = "hidden";
 
       const getVal = (id) => document.getElementById(id).value.trim();
@@ -616,16 +678,18 @@
 
         if (result.status === "success") {
           statusBox.className = "rounded-lg p-4 text-sm font-medium bg-green-100 text-green-800 border border-green-300 no-print";
-          statusBox.innerHTML = "✅ <strong>Berhasil!</strong> Nilai PKL siswa telah tersimpan ke Google Sheet sekolah. Anda dapat menekan <em>Cetak / Simpan PDF</em> untuk arsip, atau klik <em>+ Nilai Siswa Berikutnya</em>.";
+          statusBox.innerHTML = "✅ <strong>Berhasil!</strong> " + result.message + " Anda dapat menekan <em>Cetak / Simpan PDF</em> untuk arsip, atau klik <em>+ Nilai Siswa Berikutnya</em>.";
+          setModeEdit(true);
+          document.getElementById("editBanner").className = "hidden";
         } else {
           throw new Error(result.message || "Terjadi kesalahan pada server.");
         }
       } catch (err) {
         statusBox.className = "rounded-lg p-4 text-sm font-medium bg-red-100 text-red-800 border border-red-300 no-print";
         statusBox.innerHTML = "❌ <strong>Gagal mengirim:</strong> " + err.message;
+        setModeEdit(isEditMode);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = "<span>Kirim Penilaian ke Sekolah</span>";
       }
     });
   </script>
