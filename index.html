@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Nilai PKL - SMK Negeri 7 Purworejo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      body { background: white !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .print-card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+      input { border: none !important; background: transparent !important; padding-left: 0 !important; }
+      input::placeholder { color: transparent !important; }
+      table, th, td { border: 1px solid #000 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6">
+
+  <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-xl border border-slate-200 p-5 sm:p-10 print-card">
+    
+    <!-- Header Dokumen -->
+    <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
+      <h1 class="text-lg sm:text-xl font-bold tracking-wide uppercase">DAFTAR NILAI</h1>
+      <h2 class="text-base sm:text-lg font-bold tracking-wide uppercase">PRAKTEK KERJA LAPANGAN (PKL)</h2>
+      <p class="text-xs text-slate-500 mt-1 no-print">Silakan isi form penilaian berikut. Data akan tersimpan otomatis ke database sekolah.</p>
+    </div>
+
+    <form id="pklForm" class="space-y-6">
+      
+      <!-- Identitas -->
+      <div class="grid grid-cols-1 gap-3 text-sm max-w-2xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-1 sm:gap-2">
+          <label class="sm:col-span-4 font-semibold">NAMA DU/DI <span class="text-red-500 no-print">*</span></label>
+          <div class="sm:col-span-8 flex items-center gap-2">
+            <span class="hidden sm:inline">:</span>
+            <input type="text" id="nama_dudi" required placeholder="Contoh: PT. Listrik Jaya Abadi"
+              class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-1 sm:gap-2">
+          <label class="sm:col-span-4 font-semibold">NAMA SISWA <span class="text-red-500 no-print">*</span></label>
+          <div class="sm:col-span-8 flex items-center gap-2">
+            <span class="hidden sm:inline">:</span>
+            <input type="text" id="nama_siswa" required placeholder="Nama lengkap siswa"
+              class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-1 sm:gap-2">
+          <label class="sm:col-span-4 font-semibold">NIS / NISN <span class="text-red-500 no-print">*</span></label>
+          <div class="sm:col-span-8 flex items-center gap-2">
+            <span class="hidden sm:inline">:</span>
+            <input type="text" id="nis_nisn" required placeholder="Contoh: 12345 / 0081234567"
+              class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-1 sm:gap-2">
+          <label class="sm:col-span-4 font-semibold">KONSENTRASI KEAHLIAN</label>
+          <div class="sm:col-span-8 flex items-center gap-2">
+            <span class="hidden sm:inline">:</span>
+            <input type="text" id="konsentrasi_keahlian" value="TEKNIK INSTALASI TENAGA LISTRIK" readonly
+              class="w-full bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5 font-medium text-slate-700" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-1 sm:gap-2">
+          <label class="sm:col-span-4 font-semibold">NAMA SEKOLAH</label>
+          <div class="sm:col-span-8 flex items-center gap-2">
+            <span class="hidden sm:inline">:</span>
+            <input type="text" id="nama_sekolah" value="SMK NEGERI 7 PURWOREJO" readonly
+              class="w-full bg-slate-50 border border-slate-200 rounded-md px-3 py-1.5 font-medium text-slate-700" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Penilaian -->
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse border border-slate-800 text-sm">
+          <thead>
+            <tr class="bg-slate-100">
+              <th rowspan="2" class="border border-slate-800 px-2 py-2 w-10 text-center">NO</th>
+              <th rowspan="2" class="border border-slate-800 px-3 py-2 text-center">KOMPONEN YANG DINILAI</th>
+              <th colspan="2" class="border border-slate-800 px-2 py-1.5 text-center">PENILAIAN</th>
+            </tr>
+            <tr class="bg-slate-100">
+              <th class="border border-slate-800 px-2 py-1.5 w-24 text-center">NILAI (0-100)</th>
+              <th class="border border-slate-800 px-2 py-1.5 w-24 text-center">PREDIKAT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- A. KOMPONEN NORMATIF -->
+            <tr class="bg-blue-50/60 font-bold">
+              <td class="border border-slate-800 px-2 py-2 text-center">A</td>
+              <td class="border border-slate-800 px-3 py-2">KOMPONEN NORMATIF</td>
+              <td class="border border-slate-800"></td>
+              <td class="border border-slate-800"></td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">1</td>
+              <td class="border border-slate-800 px-3 py-1.5">Kedisiplinan <span class="text-red-500 no-print">*</span></td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" required data-predikat="n1_predikat" id="n1_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="n1_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">2</td>
+              <td class="border border-slate-800 px-3 py-1.5">Sikap <span class="text-red-500 no-print">*</span></td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" required data-predikat="n2_predikat" id="n2_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="n2_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">3</td>
+              <td class="border border-slate-800 px-3 py-1.5">Motivasi <span class="text-red-500 no-print">*</span></td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" required data-predikat="n3_predikat" id="n3_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="n3_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">4</td>
+              <td class="border border-slate-800 px-3 py-1.5">Kreativitas <span class="text-red-500 no-print">*</span></td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" required data-predikat="n4_predikat" id="n4_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="n4_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">5</td>
+              <td class="border border-slate-800 px-3 py-1.5">Tanggungjawab <span class="text-red-500 no-print">*</span></td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" required data-predikat="n5_predikat" id="n5_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="n5_predikat">-</span>
+              </td>
+            </tr>
+
+            <!-- B. KOMPONEN PRODUKTIF -->
+            <tr class="bg-blue-50/60 font-bold">
+              <td class="border border-slate-800 px-2 py-2 text-center">B</td>
+              <td class="border border-slate-800 px-3 py-2">KOMPONEN PRODUKTIF <span class="text-xs font-normal text-slate-600 no-print">(Kosongkan baris jika tidak relevan dengan bidang DU/DI)</span></td>
+              <td class="border border-slate-800"></td>
+              <td class="border border-slate-800"></td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">1</td>
+              <td class="border border-slate-800 px-3 py-1.5">Penerapan K3LH dan Penggunaan Alat Pelindung Diri (APD) <span class="text-red-500 no-print">*</span></td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" required data-predikat="p1_predikat" id="p1_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="p1_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">2</td>
+              <td class="border border-slate-800 px-3 py-1.5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                  <span class="whitespace-nowrap">Instalasi Penerangan Listrik /</span>
+                  <input type="text" id="p2_ket" placeholder="Detail pekerjaan (opsional)"
+                    class="w-full border-b border-slate-300 focus:border-blue-500 focus:outline-none px-1 text-sm" />
+                </div>
+              </td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" data-predikat="p2_predikat" id="p2_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="p2_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">3</td>
+              <td class="border border-slate-800 px-3 py-1.5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                  <span class="whitespace-nowrap">Instalasi Motor Listrik /</span>
+                  <input type="text" id="p3_ket" placeholder="Detail pekerjaan (opsional)"
+                    class="w-full border-b border-slate-300 focus:border-blue-500 focus:outline-none px-1 text-sm" />
+                </div>
+              </td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" data-predikat="p3_predikat" id="p3_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="p3_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">4</td>
+              <td class="border border-slate-800 px-3 py-1.5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                  <span class="whitespace-nowrap">Perbaikan &amp; Perawatan AC /</span>
+                  <input type="text" id="p4_ket" placeholder="Detail pekerjaan (opsional)"
+                    class="w-full border-b border-slate-300 focus:border-blue-500 focus:outline-none px-1 text-sm" />
+                </div>
+              </td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" data-predikat="p4_predikat" id="p4_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="p4_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">5</td>
+              <td class="border border-slate-800 px-3 py-1.5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1">
+                  <span class="whitespace-nowrap">Perbaikan &amp; Perawatan Alat Listrik Rumah Tangga /</span>
+                  <input type="text" id="p5_ket" placeholder="Detail pekerjaan (opsional)"
+                    class="w-full border-b border-slate-300 focus:border-blue-500 focus:outline-none px-1 text-sm" />
+                </div>
+              </td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" data-predikat="p5_predikat" id="p5_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="p5_predikat">-</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="border border-slate-800 px-2 py-1.5 text-center">6</td>
+              <td class="border border-slate-800 px-3 py-1.5">
+                <input type="text" id="p6_ket" placeholder="Komponen produktif tambahan (opsional)"
+                  class="w-full border-b border-slate-300 focus:border-blue-500 focus:outline-none px-1 text-sm" />
+              </td>
+              <td class="border border-slate-800 p-1">
+                <input type="number" min="0" max="100" data-predikat="p6_predikat" id="p6_nilai"
+                  class="nilai-input w-full text-center border border-slate-300 rounded py-1 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
+              </td>
+              <td class="border border-slate-800 p-1 text-center font-bold">
+                <span id="p6_predikat">-</span>
+              </td>
+            </tr>
+
+            <!-- Rata-rata -->
+            <tr class="bg-slate-100 font-bold">
+              <td colspan="2" class="border border-slate-800 px-3 py-2 text-right">RATA-RATA NILAI</td>
+              <td class="border border-slate-800 px-2 py-2 text-center" id="rata_rata">-</td>
+              <td class="border border-slate-800 px-2 py-2 text-center" id="predikat_akhir">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Bagian Bawah: Kriteria & Tanda Tangan -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 items-start text-sm">
+        
+        <!-- Tabel Kriteria -->
+        <div>
+          <p class="font-semibold mb-1.5">Kriteria penilaian :</p>
+          <table class="border-collapse border border-slate-800 w-48 text-center text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100">
+                <th class="border border-slate-800 px-3 py-1">Nilai</th>
+                <th class="border border-slate-800 px-3 py-1">Predikat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="border border-slate-800 px-3 py-1">90 - 100</td><td class="border border-slate-800 px-3 py-1 font-semibold">A</td></tr>
+              <tr><td class="border border-slate-800 px-3 py-1">75 - 89</td><td class="border border-slate-800 px-3 py-1 font-semibold">B</td></tr>
+              <tr><td class="border border-slate-800 px-3 py-1">65 - 74</td><td class="border border-slate-800 px-3 py-1 font-semibold">C</td></tr>
+              <tr><td class="border border-slate-800 px-3 py-1">&lt; 65</td><td class="border border-slate-800 px-3 py-1 font-semibold">D</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pengesahan DU/DI -->
+        <div class="sm:pl-10 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" id="kota" required placeholder="Kota (mis: Purworejo)"
+              class="w-36 border-b border-slate-400 focus:border-blue-600 focus:outline-none px-1 py-0.5" />
+            <span>,</span>
+            <input type="text" id="tanggal" required placeholder="Tanggal &amp; Bulan 2026"
+              class="w-44 border-b border-slate-400 focus:border-blue-600 focus:outline-none px-1 py-0.5" />
+          </div>
+          <p class="font-semibold">Pimpinan DU/DI</p>
+          <div class="h-16"></div>
+          <input type="text" id="pimpinan_dudi" required placeholder="Nama Lengkap Pimpinan / Pembimbing DU/DI"
+            class="w-full max-w-xs border-b border-slate-800 focus:border-blue-600 focus:outline-none px-1 py-0.5 font-semibold" />
+        </div>
+      </div>
+
+      <!-- Alert Status -->
+      <div id="statusBox" class="hidden rounded-lg p-4 text-sm font-medium no-print"></div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-col sm:flex-row gap-3 justify-end pt-4 border-t border-slate-200 no-print">
+        <button type="button" onclick="window.print()"
+          class="px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700 transition">
+          Cetak / Simpan PDF
+        </button>
+        <button type="submit" id="submitBtn"
+          class="px-6 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold shadow transition flex items-center justify-center gap-2">
+          <span>Kirim Penilaian ke Sekolah</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    // GANTI URL DI BAWAH DENGAN URL DEPLOYMENT GOOGLE APPS SCRIPT ANDA
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTpmqb5MIry6-1qk4ERS2V_G8mclewA3cXJIQNc9OmrsO87q9VhnkeqQfOnp_-1EtWVQ/exec";
+
+    function hitungPredikat(nilai) {
+      if (nilai === "" || isNaN(nilai)) return "-";
+      const n = Number(nilai);
+      if (n >= 90 && n <= 100) return "A";
+      if (n >= 75 && n <= 89) return "B";
+      if (n >= 65 && n <= 74) return "C";
+      if (n < 65 && n >= 0) return "D";
+      return "-";
+    }
+
+    function updateSemuaPerhitungan() {
+      const inputs = document.querySelectorAll(".nilai-input");
+      let total = 0;
+      let count = 0;
+
+      inputs.forEach(input => {
+        const val = input.value.trim();
+        const targetId = input.getAttribute("data-predikat");
+        const predikatEl = document.getElementById(targetId);
+
+        if (val !== "") {
+          let num = Number(val);
+          if (num > 100) { num = 100; input.value = 100; }
+          if (num < 0) { num = 0; input.value = 0; }
+          predikatEl.textContent = hitungPredikat(num);
+          total += num;
+          count++;
+        } else {
+          predikatEl.textContent = "-";
+        }
+      });
+
+      const rataEl = document.getElementById("rata_rata");
+      const predAkhirEl = document.getElementById("predikat_akhir");
+
+      if (count > 0) {
+        const avg = (total / count).toFixed(2);
+        rataEl.textContent = avg;
+        predAkhirEl.textContent = hitungPredikat(Math.round(avg));
+      } else {
+        rataEl.textContent = "-";
+        predAkhirEl.textContent = "-";
+      }
+    }
+
+    document.querySelectorAll(".nilai-input").forEach(input => {
+      input.addEventListener("input", updateSemuaPerhitungan);
+    });
+
+    document.getElementById("pklForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      if (SCRIPT_URL === "PASTE_URL_WEB_APP_ANDA_DISINI") {
+        alert("URL Google Apps Script belum dipasang di kode HTML!");
+        return;
+      }
+
+      const btn = document.getElementById("submitBtn");
+      const statusBox = document.getElementById("statusBox");
+      btn.disabled = true;
+      btn.innerHTML = "Menyimpan data...";
+      statusBox.className = "hidden";
+
+      const getVal = (id) => document.getElementById(id).value.trim();
+      const getText = (id) => document.getElementById(id).textContent.trim();
+
+      const payload = {
+        nama_dudi: getVal("nama_dudi"),
+        nama_siswa: getVal("nama_siswa"),
+        nis_nisn: getVal("nis_nisn"),
+        konsentrasi_keahlian: getVal("konsentrasi_keahlian"),
+        nama_sekolah: getVal("nama_sekolah"),
+
+        n1_nilai: getVal("n1_nilai"), n1_predikat: getText("n1_predikat"),
+        n2_nilai: getVal("n2_nilai"), n2_predikat: getText("n2_predikat"),
+        n3_nilai: getVal("n3_nilai"), n3_predikat: getText("n3_predikat"),
+        n4_nilai: getVal("n4_nilai"), n4_predikat: getText("n4_predikat"),
+        n5_nilai: getVal("n5_nilai"), n5_predikat: getText("n5_predikat"),
+
+        p1_nilai: getVal("p1_nilai"), p1_predikat: getText("p1_predikat"),
+        p2_ket: getVal("p2_ket"), p2_nilai: getVal("p2_nilai"), p2_predikat: getText("p2_predikat"),
+        p3_ket: getVal("p3_ket"), p3_nilai: getVal("p3_nilai"), p3_predikat: getText("p3_predikat"),
+        p4_ket: getVal("p4_ket"), p4_nilai: getVal("p4_nilai"), p4_predikat: getText("p4_predikat"),
+        p5_ket: getVal("p5_ket"), p5_nilai: getVal("p5_nilai"), p5_predikat: getText("p5_predikat"),
+        p6_ket: getVal("p6_ket"), p6_nilai: getVal("p6_nilai"), p6_predikat: getText("p6_predikat"),
+
+        rata_rata: getText("rata_rata"),
+        predikat_akhir: getText("predikat_akhir"),
+        kota: getVal("kota"),
+        tanggal: getVal("tanggal"),
+        pimpinan_dudi: getVal("pimpinan_dudi")
+      };
+
+      try {
+        // Content-Type text/plain digunakan agar tidak terkena blokir CORS preflight
+        const response = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          statusBox.className = "rounded-lg p-4 text-sm font-medium bg-green-100 text-green-800 border border-green-300 no-print";
+          statusBox.innerHTML = "✅ <strong>Berhasil!</strong> Nilai PKL siswa telah tersimpan ke Google Sheet sekolah. Anda juga dapat menekan tombol <em>Cetak / Simpan PDF</em> jika membutuhkan arsip.";
+        } else {
+          throw new Error(result.message || "Terjadi kesalahan pada server.");
+        }
+      } catch (err) {
+        statusBox.className = "rounded-lg p-4 text-sm font-medium bg-red-100 text-red-800 border border-red-300 no-print";
+        statusBox.innerHTML = "❌ <strong>Gagal mengirim:</strong> " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "<span>Kirim Penilaian ke Sekolah</span>";
+      }
+    });
+  </script>
+</body>
+</html>
