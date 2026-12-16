@@ -5,14 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daftar Nilai PKL - SMK Negeri 7 Purworejo</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
+<style>
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
+
     @media print {
-      body { background: white !important; padding: 0 !important; }
-      .no-print { display: none !important; }
-      .print-card { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
-      input { border: none !important; background: transparent !important; padding-left: 0 !important; }
-      input::placeholder { color: transparent !important; }
-      table, th, td { border: 1px solid #000 !important; }
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-card {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+
+      /* Merapikan jarak vertikal agar muat 1 lembar A4 */
+      .print-card > div:first-child {
+        padding-bottom: 8px !important;
+        margin-bottom: 12px !important;
+      }
+
+      #pklForm {
+        gap: 10px !important;
+      }
+
+      #pklForm > * + * {
+        margin-top: 12px !important;
+      }
+
+      /* Menjaga layout Identitas tetap 2 kolom sejajar */
+      #pklForm > div:first-child {
+        gap: 4px !important;
+        max-width: 100% !important;
+      }
+
+      #pklForm > div:first-child > div {
+        display: grid !important;
+        grid-template-columns: 195px 1fr !important;
+        align-items: center !important;
+        gap: 6px !important;
+      }
+
+      #pklForm > div:first-child > div > div > span {
+        display: inline !important;
+      }
+
+      /* Menjaga layout Kriteria & Tanda Tangan tetap kiri-kanan */
+      #pklForm > div:nth-child(3) {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 24px !important;
+        padding-top: 6px !important;
+      }
+
+      /* Menghilangkan kotak input & tombol panah angka saat dicetak */
+      input {
+        border: none !important;
+        background: transparent !important;
+        padding: 1px 0 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+      }
+
+      input::placeholder {
+        color: transparent !important;
+      }
+
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      /* Pengaturan Tabel Cetak */
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9.5pt !important;
+        page-break-inside: avoid;
+      }
+
+      table, th, td {
+        border: 1px solid #000000 !important;
+      }
+
+      th, td {
+        padding: 3px 6px !important;
+      }
     }
   </style>
 </head>
