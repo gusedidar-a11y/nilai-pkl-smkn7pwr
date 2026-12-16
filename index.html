@@ -50,15 +50,29 @@
         margin-top: 12px !important;
       }
 
+      /* Merapikan blok Identitas agar sejajar 2 kolom & rata tengah seperti blangko asli */
       #identitasBox {
-        gap: 4px !important;
-        max-width: 100% !important;
+        display: block !important;
+        max-width: 540px !important;
+        margin: 0 auto !important;
       }
 
       #identitasBox > div {
         display: grid !important;
-        grid-template-columns: 195px 1fr !important;
-        align-items: center !important;
+        grid-template-columns: 185px 1fr !important;
+        align-items: baseline !important;
+        gap: 6px !important;
+        margin-bottom: 3px !important;
+      }
+
+      #identitasBox > div > label,
+      #identitasBox > div > div {
+        grid-column: auto / span 1 !important;
+      }
+
+      #identitasBox > div > div {
+        display: flex !important;
+        align-items: baseline !important;
         gap: 6px !important;
       }
 
@@ -66,20 +80,27 @@
         display: inline !important;
       }
 
+      /* Merapikan blok Kriteria & Tanda Tangan tetap kiri-kanan */
       #footerBox {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
         gap: 24px !important;
-        padding-top: 6px !important;
+        padding-top: 8px !important;
+      }
+
+      #footerBox > div {
+        grid-column: auto / span 1 !important;
       }
 
       input, select {
         border: none !important;
         background: transparent !important;
         padding: 1px 0 !important;
+        margin: 0 !important;
         box-shadow: none !important;
         color: #000000 !important;
         font-size: 10pt !important;
+        line-height: 1.35 !important;
         appearance: none !important;
         -webkit-appearance: none !important;
         -moz-appearance: none !important;
