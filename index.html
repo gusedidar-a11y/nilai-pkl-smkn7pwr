@@ -123,7 +123,7 @@
     <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
       <h1 class="text-lg sm:text-xl font-bold tracking-wide uppercase">DAFTAR NILAI</h1>
       <h2 class="text-base sm:text-lg font-bold tracking-wide uppercase">PRAKTEK KERJA LAPANGAN (PKL)</h2>
-      <p class="text-xs text-slate-500 mt-1 no-print">Pilih nama siswa untuk mengisi nilai baru atau memanggil kembali nilai yang sudah tersimpan jika ada perubahan.</p>
+      <p class="text-xs text-slate-500 mt-1 no-print">Pilih Nama DU/DI terlebih dahulu, lalu pilih Nama Siswa untuk mengisi atau memperbarui nilai.</p>
     </div>
 
     <form id="pklForm" class="space-y-6">
@@ -137,8 +137,14 @@
           <label for="nama_dudi" class="sm:col-span-4 font-semibold">NAMA DU/DI <span class="text-red-500 no-print">*</span></label>
           <div class="sm:col-span-8 flex items-center gap-2">
             <span class="hidden sm:inline">:</span>
-            <input type="text" id="nama_dudi" required placeholder="Contoh: PT. Listrik Jaya Abadi"
-              class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <select id="nama_dudi" required
+              class="w-full border border-slate-300 rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="">Memuat daftar DU/DI...</option>
+            </select>
+            <button type="button" id="reloadDataBtn" onclick="muatDataMaster()"
+              class="hidden no-print px-2.5 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md whitespace-nowrap">
+              Muat Ulang
+            </button>
           </div>
         </div>
 
@@ -146,14 +152,10 @@
           <label for="nama_siswa" class="sm:col-span-4 font-semibold">NAMA SISWA <span class="text-red-500 no-print">*</span></label>
           <div class="sm:col-span-8 flex items-center gap-2">
             <span class="hidden sm:inline">:</span>
-            <select id="nama_siswa" required
-              class="w-full border border-slate-300 rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
-              <option value="">Memuat daftar siswa...</option>
+            <select id="nama_siswa" required disabled
+              class="w-full border border-slate-300 rounded-md px-3 py-1.5 bg-white disabled:bg-slate-100 disabled:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="">-- Pilih Nama DU/DI terlebih dahulu --</option>
             </select>
-            <button type="button" id="reloadSiswaBtn" onclick="muatDaftarSiswa()"
-              class="hidden no-print px-2.5 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md whitespace-nowrap">
-              Muat Ulang
-            </button>
           </div>
         </div>
 
@@ -431,19 +433,23 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTpmqb5MIry6-1qk4ERS2V_G8mclewA3cXJIQNc9OmrsO87q9VhnkeqQfOnp_-1EtWVQ/exec";
 
+    let semuaSiswa = [];
     let dataSiswaMap = {};
     let isEditMode = false;
 
-    async function muatDaftarSiswa() {
-      const selectEl = document.getElementById("nama_siswa");
-      const reloadBtn = document.getElementById("reloadSiswaBtn");
+    async function muatDataMaster() {
+      const dudiSelect = document.getElementById("nama_dudi");
+      const siswaSelect = document.getElementById("nama_siswa");
+      const reloadBtn = document.getElementById("reloadDataBtn");
 
       if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_URL")) {
-        selectEl.innerHTML = '<option value="">-- URL Script belum diisi --</option>';
+        dudiSelect.innerHTML = '<option value="">-- URL Script belum diisi --</option>';
         return;
       }
 
-      selectEl.innerHTML = '<option value="">Memuat daftar siswa...</option>';
+      dudiSelect.innerHTML = '<option value="">Memuat daftar DU/DI...</option>';
+      siswaSelect.innerHTML = '<option value="">-- Pilih Nama DU/DI terlebih dahulu --</option>';
+      siswaSelect.disabled = true;
       reloadBtn.classList.add("hidden");
 
       try {
@@ -451,28 +457,73 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
 
-        if (data.siswa && data.siswa.length > 0) {
-          selectEl.innerHTML = '<option value="">-- Pilih Nama Siswa --</option>';
-          dataSiswaMap = {};
-          data.siswa.forEach(item => {
+        semuaSiswa = Array.isArray(data.siswa) ? data.siswa : [];
+
+        // Ambil daftar unik Nama DU/DI dari kolom C:C dan urutkan A-Z
+        const dudiUnik = [...new Set(
+          semuaSiswa
+            .map(item => (item.dudi || "").trim())
+            .filter(d => d !== "")
+        )].sort((a, b) => a.localeCompare(b, "id"));
+
+        if (dudiUnik.length > 0) {
+          dudiSelect.innerHTML = '<option value="">-- Pilih Nama DU/DI --</option>';
+          dudiUnik.forEach(namaDudi => {
             const opt = document.createElement("option");
-            opt.value = item.nama;
-            opt.textContent = item.nama;
-            selectEl.appendChild(opt);
-            dataSiswaMap[item.nama] = item.nis || "";
+            opt.value = namaDudi;
+            opt.textContent = namaDudi;
+            dudiSelect.appendChild(opt);
           });
         } else {
-          selectEl.innerHTML = '<option value="">-- Data di sheet SISWA PKL kosong --</option>';
+          dudiSelect.innerHTML = '<option value="">-- Data DU/DI di kolom C kosong --</option>';
           reloadBtn.classList.remove("hidden");
         }
       } catch (err) {
-        selectEl.innerHTML = '<option value="">-- Gagal memuat daftar siswa --</option>';
+        dudiSelect.innerHTML = '<option value="">-- Gagal memuat data --</option>';
         reloadBtn.classList.remove("hidden");
-        console.error("Gagal mengambil daftar siswa:", err);
+        console.error("Gagal mengambil data master:", err);
       }
     }
 
-    // Saat Nama Siswa dipilih: isi NIS otomatis & cek apakah nilai lama sudah tersimpan
+    // Saat Nama DU/DI dipilih -> saring daftar siswa yang sesuai saja
+    document.getElementById("nama_dudi").addEventListener("change", function() {
+      const selectedDudi = this.value.trim().toLowerCase();
+      const siswaSelect = document.getElementById("nama_siswa");
+
+      document.getElementById("nis_nisn").value = "";
+      document.getElementById("editBanner").className = "hidden";
+      document.getElementById("statusBox").className = "hidden";
+      kosongkanNilai();
+      setModeEdit(false);
+
+      if (!selectedDudi) {
+        siswaSelect.innerHTML = '<option value="">-- Pilih Nama DU/DI terlebih dahulu --</option>';
+        siswaSelect.disabled = true;
+        return;
+      }
+
+      const siswaSesuai = semuaSiswa.filter(
+        item => (item.dudi || "").trim().toLowerCase() === selectedDudi
+      );
+
+      dataSiswaMap = {};
+      if (siswaSesuai.length > 0) {
+        siswaSelect.disabled = false;
+        siswaSelect.innerHTML = `<option value="">-- Pilih Nama Siswa (${siswaSesuai.length} siswa) --</option>`;
+        siswaSesuai.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.nama;
+          opt.textContent = item.nama;
+          siswaSelect.appendChild(opt);
+          dataSiswaMap[item.nama] = item.nis || "";
+        });
+      } else {
+        siswaSelect.disabled = true;
+        siswaSelect.innerHTML = '<option value="">-- Tidak ada siswa pada DU/DI ini --</option>';
+      }
+    });
+
+    // Saat Nama Siswa dipilih -> isi NIS otomatis & cek riwayat nilai
     document.getElementById("nama_siswa").addEventListener("change", async function() {
       const nama = this.value;
       const nisInput = document.getElementById("nis_nisn");
@@ -493,7 +544,6 @@
         nisInput.value = dataSiswaMap[nama];
       }
 
-      // Cek apakah siswa sudah pernah dinilai sebelumnya di Google Sheet
       editBanner.className = "rounded-lg p-3 text-sm bg-slate-100 text-slate-700 border border-slate-300 no-print";
       editBanner.textContent = "⏳ Memeriksa riwayat penilaian siswa...";
 
@@ -504,7 +554,6 @@
 
         if (result.found && result.data) {
           const d = result.data;
-          if (d.nama_dudi) document.getElementById("nama_dudi").value = d.nama_dudi;
           if (d.nis_nisn) document.getElementById("nis_nisn").value = d.nis_nisn;
 
           document.getElementById("n1_nilai").value = d.n1_nilai || "";
@@ -564,7 +613,7 @@
       updateSemuaPerhitungan();
     }
 
-    document.addEventListener("DOMContentLoaded", muatDaftarSiswa);
+    document.addEventListener("DOMContentLoaded", muatDataMaster);
 
     function hitungPredikat(nilai) {
       if (nilai === "" || isNaN(nilai)) return "-";
