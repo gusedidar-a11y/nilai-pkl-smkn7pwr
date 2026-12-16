@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:,">
   <title>Daftar Nilai PKL - SMK Negeri 7 Purworejo</title>
   <script src="https://cdn.tailwindcss.com"></script>
-<style>
+  <style>
     @page {
       size: A4 portrait;
       margin: 15mm;
@@ -36,7 +37,6 @@
         width: 100% !important;
       }
 
-      /* Merapikan jarak vertikal agar muat 1 lembar A4 */
       .print-card > div:first-child {
         padding-bottom: 8px !important;
         margin-bottom: 12px !important;
@@ -50,7 +50,6 @@
         margin-top: 12px !important;
       }
 
-      /* Menjaga layout Identitas tetap 2 kolom sejajar */
       #pklForm > div:first-child {
         gap: 4px !important;
         max-width: 100% !important;
@@ -67,7 +66,6 @@
         display: inline !important;
       }
 
-      /* Menjaga layout Kriteria & Tanda Tangan tetap kiri-kanan */
       #pklForm > div:nth-child(3) {
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
@@ -75,14 +73,16 @@
         padding-top: 6px !important;
       }
 
-      /* Menghilangkan kotak input & tombol panah angka saat dicetak */
-      input {
+      input, select {
         border: none !important;
         background: transparent !important;
         padding: 1px 0 !important;
         box-shadow: none !important;
         color: #000000 !important;
         font-size: 10pt !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
       }
 
       input::placeholder {
@@ -98,7 +98,6 @@
         -moz-appearance: textfield;
       }
 
-      /* Pengaturan Tabel Cetak */
       table {
         width: 100% !important;
         border-collapse: collapse !important;
@@ -144,8 +143,10 @@
           <label class="sm:col-span-4 font-semibold">NAMA SISWA <span class="text-red-500 no-print">*</span></label>
           <div class="sm:col-span-8 flex items-center gap-2">
             <span class="hidden sm:inline">:</span>
-            <input type="text" id="nama_siswa" required placeholder="Nama lengkap siswa"
-              class="w-full border border-slate-300 rounded-md px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            <select id="nama_siswa" required
+              class="w-full border border-slate-300 rounded-md px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="">Memuat daftar siswa...</option>
+            </select>
           </div>
         </div>
 
@@ -187,7 +188,9 @@
               <th colspan="2" class="border border-slate-800 px-2 py-1.5 text-center">PENILAIAN</th>
             </tr>
             <tr class="bg-slate-100">
-              <th class="border border-slate-800 px-2 py-1.5 w-24 text-center">NILAI (0-100)</th>
+              <th class="border border-slate-800 px-2 py-1.5 w-24 text-center leading-tight">
+                NILAI<br><span class="text-xs font-normal">(0 - 100)</span>
+              </th>
               <th class="border border-slate-800 px-2 py-1.5 w-24 text-center">PREDIKAT</th>
             </tr>
           </thead>
@@ -435,7 +438,50 @@
 
   <script>
     // GANTI URL DI BAWAH DENGAN URL DEPLOYMENT GOOGLE APPS SCRIPT ANDA
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTpmqb5MIry6-1qk4ERS2V_G8mclewA3cXJIQNc9OmrsO87q9VhnkeqQfOnp_-1EtWVQ/exec";
+    const SCRIPT_URL = "PASTE_URL_WEB_APP_ANDA_DISINI";
+
+    let dataSiswaMap = {};
+
+    // Ambil daftar siswa dari Google Sheet ("SISWA PKL" kolom A:A) saat halaman dibuka
+    async function muatDaftarSiswa() {
+      const selectEl = document.getElementById("nama_siswa");
+      if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzTpmqb5MIry6-1qk4ERS2V_G8mclewA3cXJIQNc9OmrsO87q9VhnkeqQfOnp_-1EtWVQ/exec") {
+        selectEl.innerHTML = '<option value="">-- URL Script belum diisi --</option>';
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+
+        if (data.siswa && data.siswa.length > 0) {
+          selectEl.innerHTML = '<option value="">-- Pilih Nama Siswa --</option>';
+          data.siswa.forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item.nama;
+            opt.textContent = item.nama;
+            selectEl.appendChild(opt);
+            dataSiswaMap[item.nama] = item.nis || "";
+          });
+        } else {
+          selectEl.innerHTML = '<option value="">-- Data di sheet SISWA PKL kosong --</option>';
+        }
+      } catch (err) {
+        selectEl.innerHTML = '<option value="">-- Gagal memuat daftar siswa --</option>';
+        console.error("Gagal mengambil daftar siswa:", err);
+      }
+    }
+
+    // Jika kolom B di sheet SISWA PKL berisi NIS/NISN, otomatis isi kolom NIS/NISN
+    document.getElementById("nama_siswa").addEventListener("change", function() {
+      const nisInput = document.getElementById("nis_nisn");
+      const nisTersimpan = dataSiswaMap[this.value];
+      if (nisTersimpan) {
+        nisInput.value = nisTersimpan;
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", muatDaftarSiswa);
 
     function hitungPredikat(nilai) {
       if (nilai === "" || isNaN(nilai)) return "-";
@@ -531,7 +577,6 @@
       };
 
       try {
-        // Content-Type text/plain digunakan agar tidak terkena blokir CORS preflight
         const response = await fetch(SCRIPT_URL, {
           method: "POST",
           body: JSON.stringify(payload)
